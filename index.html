@@ -751,16 +751,16 @@ html[data-motion=off] .flag {transform:none}
           <div class="frame"><div class="project-art fpga" role="img" aria-label="Illustration of an FPGA board with digital waveforms in the background"></div></div>
           <div class="project-copy">
             <span class="kicker">FPGA verification</span>
-            <h3>FPGA Serial Communication and 63-Channel Ejector Control</h3>
-            <p>All 12 testbench checks passed with zero errors. The simulated latency was 2.375&nbsp;µs.</p>
-            <button class="more" type="button" aria-label="View details of FPGA serial communication and 63-channel ejector control" aria-haspopup="dialog">View details <svg class="icon" aria-hidden="true"><use href="#i-add"/></svg></button>
+            <h3>Dual-FPGA Rice Sorting and 63-Channel Ejector Control</h3>
+            <p>Two camera streams feed 63 ejector channels. All 14 XSim testbenches passed, including link failure and recovery tests.</p>
+            <button class="more" type="button" aria-label="View details of dual-FPGA rice sorting and 63-channel ejector control" aria-haspopup="dialog">View details <svg class="icon" aria-hidden="true"><use href="#i-add"/></svg></button>
           </div>
           <template>
-            <h2>FPGA-Based Serial Communication and 63-Channel Ejector Control System</h2>
-            <p>I worked on a master–slave serial communication system in Verilog HDL using AMD Vivado 2025.1 and XSim. A 63-bit control word represents the 63 ejector channels, with one bit per channel.</p>
-            <p>The design uses CRC-8 to detect transmission errors and includes safe-state handling for fault conditions.</p>
-            <p>A self-checking testbench verified the design in XSim. <strong>12/12 checks passed</strong> with zero errors, and the simulated latency was <strong>2.375&nbsp;µs</strong>.</p>
-            <div class="tag-list"><span>Verilog HDL</span><span>AMD Vivado 2025.1</span><span>XSim</span><span>CRC-8</span></div>
+            <h2>FPGA-Based Dual-Camera Rice Sorting and 63-Channel Ejector Control</h2>
+            <p>I wrote Verilog HDL to synchronize two 4,096-pixel line-scan camera streams. The front FPGA sends defect data to the rear FPGA over a 10 Mbps RS-485 link with Manchester encoding and CRC-16 CCITT error detection.</p>
+            <p>The rear FPGA combines both views and delays each of the 63 ejector signals to match the grain’s travel time. In simulation, a corrupted frame triggered a switch to rear-camera data, and normal operation resumed when the link recovered.</p>
+            <p><strong>All 14 XSim testbenches passed</strong> in AMD Vivado 2025.1. I also completed placement and routing for the rear FPGA at 40 MHz. Physical board testing is still pending.</p>
+            <div class="tag-list"><span>Verilog HDL</span><span>AMD Vivado 2025.1</span><span>XSim</span><span>RS-485</span><span>CRC-16 CCITT</span></div>
           </template>
         </article>
         <article class="project-card">
